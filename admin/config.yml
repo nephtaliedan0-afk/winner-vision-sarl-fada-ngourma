@@ -1,0 +1,165 @@
+
+# Configuration de Decap CMS
+local_backend: true
+
+backend:
+  name: github
+  repo: nephtaliedan0-afk/winner-vision-sarl-fada-ngourma
+  branch: main
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+locale: "fr"
+
+publish_mode: simple
+
+collections:
+
+  # Coordonnées de l'entreprise
+  - name: "configuration"
+    label: "Configuration du site"
+    files:
+      - name: "coordonnees"
+        label: "Coordonnées de Winner Vision"
+        file: "data/config.json"
+        format: json
+        fields:
+          - label: "Téléphone"
+            name: "telephone"
+            widget: "string"
+            required: false
+
+          - label: "WhatsApp"
+            name: "whatsapp"
+            widget: "string"
+            required: false
+
+          - label: "Adresse"
+            name: "adresse"
+            widget: "string"
+
+          - label: "Clé Web3Forms"
+            name: "web3formsKey"
+            widget: "string"
+            required: false
+
+  # Catalogue des produits
+  - name: "catalogue"
+    label: "Catalogue des produits"
+    files:
+      - label: "Gestion des produits"
+        name: "produits"
+        file: "data/catalogue.json"
+        format: json
+        fields:
+          - label: "Liste des produits"
+            name: "produits"
+            widget: "list"
+            summary: "{{fields.nom}} - {{fields.categorie}}"
+            fields:
+              - label: "Identifiant"
+                name: "id"
+                widget: "string"
+
+              - label: "Nom du produit"
+                name: "nom"
+                widget: "string"
+
+              - label: "Catégorie"
+                name: "categorie"
+                widget: "select"
+                options:
+                  - "Ordinateurs portables"
+                  - "Ordinateurs de bureau"
+                  - "Imprimantes"
+                  - "Accessoires"
+                  - "Équipements réseau"
+
+              - label: "Description"
+                name: "description"
+                widget: "text"
+
+              - label: "Prix en FCFA"
+                name: "prix"
+                widget: "number"
+                value_type: "int"
+                min: 0
+                required: false
+
+              - label: "Prix sur devis"
+                name: "surDevis"
+                widget: "boolean"
+                default: true
+
+              - label: "Disponibilité"
+                name: "disponibilite"
+                widget: "select"
+                options:
+                  - "Disponible"
+                  - "Sur commande"
+                  - "Indisponible"
+
+              - label: "Photos du produit"
+                name: "images"
+                widget: "list"
+                required: false
+                field:
+                  label: "Photo"
+                  name: "image"
+                  widget: "image"
+
+              - label: "Caractéristiques techniques"
+                name: "caracteristiques"
+                widget: "list"
+                required: false
+                fields:
+                  - label: "Caractéristique"
+                    name: "nom"
+                    widget: "string"
+
+                  - label: "Valeur"
+                    name: "valeur"
+                    widget: "string"
+
+              - label: "Afficher ce produit"
+                name: "actif"
+                widget: "boolean"
+                default: true
+
+  # Profil du fondateur
+  - name: "profil"
+    label: "Expertise du fondateur"
+    files:
+      - name: "fondateur"
+        label: "Profil du fondateur"
+        file: "data/profil.json"
+        format: json
+        fields:
+          - label: "Afficher la section"
+            name: "actif"
+            widget: "boolean"
+            default: false
+
+          - label: "Nom du fondateur"
+            name: "nom"
+            widget: "string"
+            required: false
+
+          - label: "Biographie"
+            name: "biographie"
+            widget: "text"
+            required: false
+
+          - label: "Photo"
+            name: "photo"
+            widget: "image"
+            required: false
+
+          - label: "CV PDF"
+            name: "cv"
+            widget: "file"
+            required: false
+            media_library:
+              config:
+                multiple: false

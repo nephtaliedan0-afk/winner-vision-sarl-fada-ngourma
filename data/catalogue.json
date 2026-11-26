@@ -1,0 +1,91 @@
+
+{
+  "produits": [
+    {
+      "id": "ordinateur-portable-exemple",
+      "nom": "Ordinateur portable",
+      "categorie": "Ordinateurs portables",
+      "description": "Ordinateur portable destiné au travail, aux études et aux usages professionnels.",
+      "prix": null,
+      "surDevis": true,
+      "disponibilite": "Sur commande",
+      "images": [],
+      "caracteristiques": [
+        { "nom": "Marque", "valeur": "À renseigner" },
+        { "nom": "Processeur", "valeur": "À renseigner" },
+        { "nom": "Mémoire RAM", "valeur": "À renseigner" },
+        { "nom": "Stockage", "valeur": "À renseigner" },
+        { "nom": "Écran", "valeur": "À renseigner" }
+      ],
+      "actif": true
+    },
+    {
+      "id": "ordinateur-bureau-exemple",
+      "nom": "Ordinateur de bureau",
+      "categorie": "Ordinateurs de bureau",
+      "description": "Solution informatique pour les bureaux, entreprises et particuliers.",
+      "prix": null,
+      "surDevis": true,
+      "disponibilite": "Sur commande",
+      "images": ["/assets/images/ordinateur-bureau.png"],
+      "caracteristiques": [
+        { "nom": "Marque", "valeur": "À renseigner" },
+        { "nom": "Processeur", "valeur": "À renseigner" },
+        { "nom": "Mémoire RAM", "valeur": "À renseigner" },
+        { "nom": "Stockage", "valeur": "À renseigner" },
+        { "nom": "Écran inclus", "valeur": "À renseigner" }
+      ],
+      "actif": true
+    },
+    {
+      "id": "imprimante-exemple",
+      "nom": "Imprimante",
+      "categorie": "Imprimantes",
+      "description": "Équipement d'impression pour les besoins bureautiques et professionnels.",
+      "prix": null,
+      "surDevis": true,
+      "disponibilite": "Sur commande",
+      "images": [],
+      "caracteristiques": [
+        { "nom": "Marque", "valeur": "À renseigner" },
+        { "nom": "Type", "valeur": "À renseigner" },
+        { "nom": "Fonctions", "valeur": "À renseigner" },
+        { "nom": "Connexion", "valeur": "À renseigner" }
+      ],
+      "actif": true
+    },
+    {
+      "id": "accessoire-informatique-exemple",
+      "nom": "Accessoire informatique",
+      "categorie": "Accessoires",
+      "description": "Accessoires et périphériques pour compléter votre équipement informatique.",
+      "prix": null,
+      "surDevis": true,
+      "disponibilite": "Sur commande",
+      "images": [],
+      "caracteristiques": [
+        { "nom": "Marque", "valeur": "À renseigner" },
+        { "nom": "Type", "valeur": "À renseigner" },
+        { "nom": "Compatibilité", "valeur": "À renseigner" }
+      ],
+      "actif": true
+    },
+    {
+      "id": "equipement-reseau-exemple",
+      "nom": "Équipement réseau",
+      "categorie": "Équipements réseau",
+      "description": "Équipement destiné à la connexion et à la mise en réseau des appareils.",
+      "prix": null,
+      "surDevis": true,
+      "disponibilite": "Sur commande",
+      "images": [],
+      "caracteristiques": [
+        { "nom": "Marque", "valeur": "À renseigner" },
+        { "nom": "Type", "valeur": "À renseigner" },
+        { "nom": "Nombre de ports", "valeur": "À renseigner" },
+        { "nom": "Connectivité", "valeur": "À renseigner" }
+      ],
+      "actif": true
+    }
+  ]
+}

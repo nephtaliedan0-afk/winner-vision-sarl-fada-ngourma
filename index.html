@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Winner Vision SARL : vente de matériel informatique, maintenance, formation, études de projets et accompagnement des entreprises au Burkina Faso.">
+
+    <meta name="theme-color" content="#10233F">
+
+    <title>Winner Vision SARL | Solutions informatiques et accompagnement</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- En-tête du site -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">WV</span>
+                <span>
+                    <strong>WINNER VISION</strong>
+                    <small>SARL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="navigation" id="navigation">
+                <a href="#accueil">Accueil</a>
+                <a href="#services">Nos services</a>
+                <a href="#catalogue">Catalogue</a>
+                <a href="#apropos">À propos</a>
+                <a href="#contact" class="nav-contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Section d'accueil -->
+        <section class="hero" id="accueil">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="hero-label">
+                        VOTRE PARTENAIRE DE CONFIANCE
+                    </span>
+
+                    <h1>
+                        Des solutions intelligentes
+                        pour vos ambitions.
+                    </h1>
+
+                    <p>
+                        Winner Vision SARL accompagne les particuliers,
+                        entrepreneurs et entreprises à travers des
+                        solutions informatiques, des formations et
+                        un accompagnement professionnel.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#services" class="btn btn-primary">
+                            Découvrir nos services
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Nous contacter
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <span>WINNER VISION</span>
+                        <h2>L'innovation au service de votre réussite.</h2>
+                        <p>
+                            Informatique · Formation · Conseil
+                        </p>
+                        <div class="hero-decoration">WV</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Présentation des activités -->
+        <section class="section services" id="services">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">NOTRE EXPERTISE</span>
+                    <h2>Cinq pôles pour vous accompagner</h2>
+                    <p>
+                        Des prestations adaptées aux besoins des
+                        particuliers, des entrepreneurs et des PME.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <span class="service-icon">💻</span>
+                        <h3>Vente de matériel</h3>
+                        <p>
+                            Ordinateurs, imprimantes, accessoires
+                            informatiques et équipements de bureau.
+                        </p>
+                        <a href="#catalogue">Voir le catalogue →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon">🔧</span>
+                        <h3>Maintenance informatique</h3>
+                        <p>
+                            Dépannage, réparation électronique,
+                            installation de logiciels et réseaux.
+                        </p>
+                        <a href="#contact">Demander un service →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon">🎓</span>
+                        <h3>Formation informatique</h3>
+                        <p>
+                            Bureautique, outils numériques, gestion
+                            et renforcement des capacités.
+                        </p>
+                        <a href="#contact">En savoir plus →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon">📊</span>
+                        <h3>Études de projets</h3>
+                        <p>
+                            Études de faisabilité, business plans
+                            et dossiers bancables.
+                        </p>
+                        <a href="#contact">Parlons de votre projet →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon">🤝</span>
+                        <h3>Appui technique et coaching</h3>
+                        <p>
+                            Accompagnement des entrepreneurs,
+                            startups et petites entreprises.
+                        </p>
+                        <a href="#contact">Être accompagné →</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalogue -->
+        <section class="section catalogue" id="catalogue">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">NOS PRODUITS</span>
+                    <h2>Notre catalogue informatique</h2>
+                    <p>
+                        Découvrez nos équipements et contactez-nous
+                        pour commander.
+                    </p>
+                </div>
+
+                <div class="catalogue-filters" id="catalogueFilters">
+                    <!-- Catégories générées en JavaScript -->
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <p>Chargement du catalogue...</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- À propos du fondateur -->
+        <section class="section about" id="apropos">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">QUI SOMMES-NOUS ?</span>
+                    <h2>À propos de Winner Vision SARL</h2>
+                </div>
+
+                <div class="about-content" id="founderSection">
+                    <div class="founder-photo">
+                        <img id="founderPhoto"
+                             src="https://placehold.co/400x450?text=Winner+Vision"
+                             alt="Fondateur de Winner Vision SARL">
+                    </div>
+
+                    <div class="founder-info">
+                        <span class="section-label">
+                            NOTRE ENGAGEMENT
+                        </span>
+
+                        <h3 id="founderName">
+                            Une vision tournée vers l'avenir
+                        </h3>
+
+                        <p id="founderBio">
+                            Winner Vision SARL met son expertise
+                            au service des particuliers, entrepreneurs
+                            et entreprises.
+                        </p>
+
+                        <a href="#" id="founderCV"
+                           class="btn btn-primary"
+                           target="_blank"
+                           rel="noopener"
+                           hidden>
+                            Télécharger le CV
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact" id="contact">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">CONTACTEZ-NOUS</span>
+                    <h2>Parlons de votre projet</h2>
+                    <p>
+                        Une question, un besoin ou une commande ?
+                        Envoyez-nous un message.
+                    </p>
+                </div>
+
+                <div class="contact-content">
+
+                    <div class="contact-info">
+                        <h3>Restons en contact</h3>
+
+                        <p>
+                            Notre équipe est disponible pour
+                            vous accompagner.
+                        </p>
+
+                        <p>
+                            <strong>Téléphone :</strong><br>
+                            <a href="tel:+22600000000" id="phoneLink">
+                                À configurer
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>WhatsApp :</strong><br>
+                            <a href="#" id="whatsappLink">
+                                Nous écrire sur WhatsApp
+                            </a>
+                        </p>
+
+                        <p>
+                            <strong>Adresse :</strong><br>
+                            <span id="companyAddress">
+                                Burkina Faso
+                            </span>
+                        </p>
+                    </div>
+
+                    <form id="contactForm" class="contact-form">
+
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name"
+                               name="name" required>
+
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email"
+                               name="email" required>
+
+                        <label for="subject">Objet du message</label>
+                        <input type="text" id="subject"
+                               name="subject" required>
+
+                        <label for="message">Votre message</label>
+                        <textarea id="message" name="message"
+                                  rows="5" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Envoyer le message
+                        </button>
+
+                        <p id="formStatus" role="status"></p>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <strong>WINNER VISION SARL</strong>
+                <p>
+                    Des solutions professionnelles pour vos ambitions.
+                </p>
+            </div>
+
+            <p>
+                © <span id="currentYear"></span>
+                Winner Vision SARL. Tous droits réservés.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- Bouton WhatsApp flottant -->
+    <a href="#" id="floatingWhatsapp"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener"
+       aria-label="Contacter Winner Vision sur WhatsApp">
+        WhatsApp
+    </a>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

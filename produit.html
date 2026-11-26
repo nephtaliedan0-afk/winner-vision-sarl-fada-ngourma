@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Détail du produit | Winner Vision SARL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/produit.css">
+
+    <script src="js/produit.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                Winner Vision SARL
+            </a>
+
+            <a href="index.html#catalogue" class="btn btn-secondary">
+                Retour au catalogue
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container product-page">
+
+        <nav class="product-breadcrumb">
+            <a href="index.html">Accueil</a>
+            /
+            <a href="index.html#catalogue">Catalogue</a>
+            /
+            <span id="productBreadcrumbName">Produit</span>
+        </nav>
+
+        <div id="productNotFound" class="product-not-found" hidden>
+            <h1>Produit introuvable</h1>
+            <p>
+                Ce produit n'existe pas ou n'est plus disponible dans notre catalogue.
+            </p>
+            <a href="index.html#catalogue" class="btn btn-primary">
+                Retour au catalogue
+            </a>
+        </div>
+
+        <section id="productDetails" class="product-detail" hidden>
+
+            <div class="product-detail-gallery">
+
+                <div class="product-main-image">
+                    <img
+                        id="productDetailImage"
+                        src=""
+                        alt="Image du produit"
+                    >
+                    <div id="productImagePlaceholder" class="product-image-placeholder">
+                        Image du produit à ajouter
+                    </div>
+                </div>
+
+                <div id="productImageGallery" class="product-image-gallery"></div>
+
+            </div>
+
+            <div class="product-detail-information">
+
+                <p id="productDetailCategory" class="product-category"></p>
+
+                <h1 id="productDetailName"></h1>
+
+                <p id="productDetailDescription" class="product-description"></p>
+
+                <div class="product-detail-price">
+                    <span id="productDetailPrice"></span>
+                </div>
+
+                <p class="product-availability">
+                    Disponibilité :
+                    <strong id="productDetailAvailability"></strong>
+                </p>
+
+                <div class="product-detail-actions">
+
+                    <a
+                        id="productOrderButton"
+                        href="#"
+                        class="btn btn-primary"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Commander ce produit
+                    </a>
+
+                    <a
+                        id="productWhatsAppButton"
+                        href="#"
+                        class="btn btn-secondary"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Demander des informations
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="productSpecificationsSection" class="product-specifications" hidden>
+
+            <h2>Caractéristiques techniques</h2>
+
+            <div id="productSpecifications"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                © <span id="productCurrentYear"></span>
+                Winner Vision SARL — Fada N’Gourma, Burkina Faso
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
