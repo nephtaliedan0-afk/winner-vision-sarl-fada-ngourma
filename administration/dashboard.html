@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord | Winner Vision SARL</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WV</div>
+        <div>
+          <strong>WINNER VISION</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-heading">MENU PRINCIPAL</p>
+
+        <a href="dashboard.html" class="nav-link active">
+          <span>▦</span> Tableau de bord
+        </a>
+
+        <a href="#produits" class="nav-link">
+          <span>▣</span> Produits
+        </a>
+
+        <a href="#demandes" class="nav-link">
+          <span>✉</span> Demandes clients
+        </a>
+
+        <a href="#coordonnees" class="nav-link">
+          <span>⌖</span> Coordonnées
+        </a>
+
+        <a href="#profil" class="nav-link">
+          <span>♙</span> Profil du fondateur
+        </a>
+
+        <p class="nav-heading settings-heading">AUTRES</p>
+
+        <a href="#parametres" class="nav-link">
+          <span>⚙</span> Paramètres
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        Espace administrateur
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">ESPACE DE GESTION</p>
+          <h1>Tableau de bord</h1>
+        </div>
+
+        <button id="logout-button" class="logout-button">
+          Déconnexion
+        </button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="welcome-label">BIENVENUE</p>
+          <h2>Votre espace de gestion</h2>
+          <p>
+            Gérez les activités et les informations de votre entreprise
+            depuis un seul endroit.
+          </p>
+        </div>
+        <div class="welcome-symbol">WV</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Vue d'ensemble</h2>
+            <p>Les indicateurs de votre activité</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon">◉</div>
+            <p>Visites du site</p>
+            <strong>—</strong>
+            <span>En attente de connexion des statistiques</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">▣</div>
+            <p>Produits au catalogue</p>
+            <strong>—</strong>
+            <span>Chargement du catalogue à venir</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">✉</div>
+            <p>Demandes clients</p>
+            <strong>—</strong>
+            <span>Suivi des demandes à venir</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">↗</div>
+            <p>Consultations</p>
+            <strong>—</strong>
+            <span>Suivi des consultations à venir</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section management-section">
+        <div class="section-title">
+          <div>
+            <h2>Gestion du site</h2>
+            <p>Accédez rapidement aux principales rubriques</p>
+          </div>
+        </div>
+
+        <div class="management-grid">
+          <article class="management-card" id="produits">
+            <div class="management-icon">▣</div>
+            <h3>Catalogue des produits</h3>
+            <p>Ajouter, modifier ou supprimer des produits et leurs photos.</p>
+            <span>Gestion bientôt disponible</span>
+          </article>
+
+          <article class="management-card" id="demandes">
+            <div class="management-icon">✉</div>
+            <h3>Demandes clients</h3>
+            <p>Consulter et suivre les demandes de renseignements et de devis.</p>
+            <span>Gestion bientôt disponible</span>
+          </article>
+
+          <article class="management-card" id="coordonnees">
+            <div class="management-icon">⌖</div>
+            <h3>Coordonnées de l'entreprise</h3>
+            <p>Modifier le téléphone, WhatsApp et l'adresse de Winner Vision.</p>
+            <span>Gestion bientôt disponible</span>
+          </article>
+
+          <article class="management-card" id="profil">
+            <div class="management-icon">♙</div>
+            <h3>Profil du fondateur</h3>
+            <p>Modifier la biographie, la photo et le CV du fondateur.</p>
+            <span>Gestion bientôt disponible</span>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        Winner Vision SARL · Espace d'administration privé
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

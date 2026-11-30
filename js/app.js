@@ -1,10 +1,13 @@
 
 let configuration = {};
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     initialiserMenu();
-    chargerConfiguration();
-    chargerCatalogue();
+
+    await chargerConfiguration();
+
+    await chargerCatalogue();
+
     chargerProfil();
     initialiserFormulaire();
     afficherAnnee();
@@ -67,6 +70,7 @@ async function chargerConfiguration() {
     }
 }
 
+
 async function chargerCatalogue() {
     const grille = document.getElementById("productsGrid");
     const filtres = document.getElementById("catalogueFilters");
@@ -74,29 +78,94 @@ async function chargerCatalogue() {
     if (!grille) return;
 
     try {
-        const reponse = await fetch("data/catalogue.json");
-        if (!reponse.ok) throw new Error("Catalogue inaccessible");
+        let produits = [];
 
-        const donneesCatalogue = await reponse.json();
+        // 1. Essayer de charger les produits depuis Supabase
+        if (
+            configuration.supabaseUrl &&
+            configuration.supabasePublishableKey
+        ) {
+            const url =
+                `${configuration.supabaseUrl}/rest/v1/products` +
+                "?select=id,name,category,description,price,price_label,image_url,active" +
+                "&active=eq.true" +
+                "&order=created_at.desc";
 
-        // Compatibilité avec le nouveau format JSON
-        const produits = Array.isArray(donneesCatalogue)
-            ? donneesCatalogue
-            : donneesCatalogue.produits || [];
+            const reponse = await fetch(url, {
+                headers: {
+                    apikey: configuration.supabasePublishableKey,
+                    Authorization:
+                        `Bearer ${configuration.supabasePublishableKey}`
+                }
+            });
 
-        const produitsActifs = produits.filter(produit =>
-            produit.actif === true
-        );
+            if (!reponse.ok) {
+                throw new Error(
+                    "Impossible de récupérer les produits Supabase"
+                );
+            }
 
-        afficherFiltres(produitsActifs, filtres);
-        afficherProduits(produitsActifs, grille);
+            const produitsSupabase = await reponse.json();
+
+            // Adapter les champs Supabase au format utilisé par le site
+            produits = produitsSupabase.map(produit => ({
+                id: produit.id,
+                nom: produit.name,
+                categorie: produit.category,
+                description: produit.description || "",
+                prix: produit.price,
+                surDevis:
+                    produit.price === null ||
+                    String(produit.price_label || "")
+                        .toLowerCase()
+                        .includes("devis"),
+                images: produit.image_url
+                    ? [produit.image_url]
+                    : [],
+                actif: produit.active === true
+            }));
+
+        } else {
+            throw new Error("Configuration Supabase manquante");
+        }
+
+        // 2. Afficher les produits récupérés
+        afficherFiltres(produits, filtres);
+        afficherProduits(produits, grille);
 
     } catch (erreur) {
-        console.error("Erreur catalogue :", erreur);
-        grille.innerHTML =
-            "<p>Impossible de charger les produits pour le moment.</p>";
+        console.error("Erreur Supabase catalogue :", erreur);
+
+        // 3. En cas d'échec, utiliser l'ancien catalogue JSON
+        try {
+            const reponse = await fetch("data/catalogue.json");
+
+            if (!reponse.ok) {
+                throw new Error("Catalogue JSON inaccessible");
+            }
+
+            const donneesCatalogue = await reponse.json();
+
+            const catalogueJSON = Array.isArray(donneesCatalogue)
+                ? donneesCatalogue
+                : donneesCatalogue.produits || [];
+
+            const produitsActifs = catalogueJSON.filter(produit =>
+                produit.actif === true
+            );
+
+            afficherFiltres(produitsActifs, filtres);
+            afficherProduits(produitsActifs, grille);
+
+        } catch (erreurJSON) {
+            console.error("Erreur catalogue JSON :", erreurJSON);
+
+            grille.innerHTML =
+                "<p>Impossible de charger les produits pour le moment.</p>";
+        }
     }
 }
+
 
 function afficherFiltres(produits, conteneur) {
     if (!conteneur) return;

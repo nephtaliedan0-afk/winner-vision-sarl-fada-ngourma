@@ -1,0 +1,235 @@
+
+.product-form {
+  background: #fff;
+  border: 1px solid #E5EAF0;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #10233F;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #DCE3EC;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #D6A343;
+  box-shadow: 0 0 0 3px rgba(214,163,67,0.12);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.form-actions button {
+  padding: 12px 18px;
+  background: #10233F;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-actions .cancel-button {
+  background: #E9EDF3;
+  color: #10233F;
+}
+
+#product-message {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+#product-message.error {
+  color: #C0392B;
+}
+
+#product-message.success {
+  color: #16834A;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #E5EAF0;
+  border-radius: 12px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.products-table th,
+.products-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #E5EAF0;
+}
+
+.products-table th {
+  background: #F8FAFC;
+  color: #10233F;
+}
+
+.products-table td {
+  color: #526174;
+}
+
+.products-table button {
+  margin: 3px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  background: #E9EDF3;
+  color: #10233F;
+}
+
+.products-table .delete-button {
+  background: #FCE8E6;
+  color: #B42318;
+}
+
+.product-status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: #E4F5EA;
+  color: #16834A;
+}
+
+.product-status.inactive {
+  background: #F1F3F5;
+  color: #687385;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .product-form {
+    padding: 17px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
+
+
+/* Masquer le contenu tant que Supabase vérifie l'administrateur */
+
+.admin-layout {
+  display: none;
+}
+
+body.admin-authorized .admin-layout {
+  display: flex;
+}
+
+@media (max-width: 750px) {
+  body.admin-authorized .admin-layout {
+    display: block;
+  }
+}
+
+
+.image-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.image-upload-area input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.image-upload-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #10233F;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.image-upload-button:hover {
+  background: #D6A343;
+  color: #10233F;
+}
+
+#image-filename {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.image-preview {
+  width: 220px;
+  max-height: 180px;
+  object-fit: contain;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 5px;
+  background: white;
+}

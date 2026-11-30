@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestion des produits | Winner Vision</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/produits.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">WV</div>
+        <div>
+          <strong>WINNER VISION</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-heading">MENU PRINCIPAL</p>
+
+        <a href="dashboard.html" class="nav-link">
+          <span>▦</span> Tableau de bord
+        </a>
+
+        <a href="produits.html" class="nav-link active">
+          <span>▣</span> Produits
+        </a>
+
+        <a href="dashboard.html#demandes" class="nav-link">
+          <span>✉</span> Demandes clients
+        </a>
+
+        <a href="dashboard.html#coordonnees" class="nav-link">
+          <span>⌖</span> Coordonnées
+        </a>
+
+        <a href="dashboard.html#profil" class="nav-link">
+          <span>♙</span> Profil du fondateur
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Espace administrateur
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">CATALOGUE</p>
+          <h1>Gestion des produits</h1>
+        </div>
+
+        <button id="logout-button" class="logout-button">
+          Déconnexion
+        </button>
+      </header>
+
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Ajouter ou modifier un produit</h2>
+            <p>Les produits enregistrés seront conservés dans Supabase.</p>
+          </div>
+        </div>
+
+        <form id="product-form" class="product-form">
+
+          <input type="hidden" id="product-id">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="name">Nom du produit *</label>
+              <input id="name" type="text" required>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Catégorie *</label>
+              <select id="category" required>
+                <option value="">Choisir une catégorie</option>
+                <option>Ordinateurs portables</option>
+                <option>Ordinateurs de bureau</option>
+                <option>Imprimantes</option>
+                <option>Accessoires</option>
+                <option>Équipements réseau</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="price">Prix en FCFA</label>
+              <input id="price" type="number" min="0" step="1">
+            </div>
+
+            <div class="form-group">
+              <label for="price-label">Affichage du prix</label>
+              <select id="price-label">
+                <option value="Prix fixe">Prix fixe</option>
+                <option value="Sur devis">Sur devis</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width image-upload-group">
+              <label for="product-image">Photo du produit</label>
+
+              <div class="image-upload-area">
+                <input
+                  id="product-image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+
+                <label for="product-image" class="image-upload-button">
+                  Choisir une image
+                </label>
+
+                <p id="image-filename">
+                  Aucune image sélectionnée
+                </p>
+
+                <img
+                  id="image-preview"
+                  class="image-preview"
+                  alt="Aperçu de la photo du produit"
+                  hidden
+                >
+              </div>
+
+              <small>
+                Formats acceptés : JPG, JPEG, PNG et WEBP.
+              </small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="description">Description</label>
+              <textarea id="description" rows="4"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="checkbox-label">
+                <input id="active" type="checkbox" checked>
+                Produit visible sur le site
+              </label>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-button">
+              Enregistrer le produit
+            </button>
+
+            <button type="button" id="cancel-button" class="cancel-button">
+              Annuler
+            </button>
+          </div>
+
+          <p id="product-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Catalogue enregistré</h2>
+            <p>Produits présents dans la base de données</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>État</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-list">
+              <tr>
+                <td colspan="5">Chargement des produits...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/produits.js"></script>
+</body>
+</html>
+```
