@@ -343,6 +343,8 @@ async function chargerProfil() {
     }
 }
 
+
+
 function initialiserFormulaire() {
     const formulaire = document.getElementById("contactForm");
 
@@ -354,22 +356,73 @@ function initialiserFormulaire() {
         const statut = document.getElementById("formStatus");
         const bouton = formulaire.querySelector('button[type="submit"]');
 
+        const afficherStatut = message => {
+            if (statut) statut.textContent = message;
+        };
+
         if (!configuration.web3formsKey) {
-            if (statut) {
-                statut.textContent =
-                    "Le formulaire n'est pas encore configuré.";
-            }
+            afficherStatut("La configuration Web3Forms est manquante.");
+            return;
+        }
+
+        if (
+            !configuration.supabaseUrl ||
+            !configuration.supabasePublishableKey
+        ) {
+            afficherStatut("La connexion à la base de données est indisponible.");
             return;
         }
 
         const donnees = new FormData(formulaire);
-        donnees.append("access_key", configuration.web3formsKey);
+
+        const demande = {
+            name: (donnees.get("name") || "").trim(),
+            email: (donnees.get("email") || "").trim(),
+            subject: (donnees.get("subject") || "").trim(),
+            message: (donnees.get("message") || "").trim()
+        };
 
         if (bouton) bouton.disabled = true;
-        if (statut) statut.textContent = "Envoi en cours...";
+
+        afficherStatut("Enregistrement et envoi en cours...");
 
         try {
-            const reponse = await fetch(
+            // 1. Enregistrer dans Supabase
+            const reponseSupabase = await fetch(
+                `${configuration.supabaseUrl}/rest/v1/contact_requests`,
+                {
+                    method: "POST",
+                    headers: {
+                        apikey: configuration.supabasePublishableKey,
+                        Authorization:
+                            `Bearer ${configuration.supabasePublishableKey}`,
+                        "Content-Type": "application/json",
+                        Prefer: "return=minimal"
+                    },
+                    body: JSON.stringify(demande)
+                }
+            );
+
+            if (!reponseSupabase.ok) {
+                const details = await reponseSupabase.text();
+
+                throw new Error(
+                    `Supabase (${reponseSupabase.status}) : ${details}`
+                );
+            }
+
+        } catch (erreur) {
+            console.error("Erreur Supabase :", erreur);
+            afficherStatut(erreur.message);
+            if (bouton) bouton.disabled = false;
+            return;
+        }
+
+        // 2. Envoyer le message par Web3Forms
+        try {
+            donnees.append("access_key", configuration.web3formsKey);
+
+            const reponseWeb3Forms = await fetch(
                 "https://api.web3forms.com/submit",
                 {
                     method: "POST",
@@ -377,26 +430,53 @@ function initialiserFormulaire() {
                 }
             );
 
-            const resultat = await reponse.json();
+            const texteReponse = await reponseWeb3Forms.text();
 
-            if (resultat.success) {
-                statut.textContent =
-                    "Votre message a été envoyé avec succès.";
-                formulaire.reset();
-            } else {
-                statut.textContent =
-                    "Une erreur est survenue. Veuillez réessayer.";
+            let resultat;
+
+            try {
+                resultat = JSON.parse(texteReponse);
+            } catch {
+                throw new Error(
+                    `Réponse Web3Forms non valide (HTTP ${reponseWeb3Forms.status}) : ${texteReponse}`
+                );
             }
 
+            if (!reponseWeb3Forms.ok || !resultat.success) {
+                console.error("Réponse Web3Forms :", {
+                    status: reponseWeb3Forms.status,
+                    resultat
+                });
+
+                throw new Error(
+                    `Web3Forms (${reponseWeb3Forms.status}) : ${
+                        resultat.message || "Envoi refusé par le serveur."
+                    }`
+                );
+            }
+
+            afficherStatut(
+                "Votre message a été envoyé avec succès."
+            );
+
+            formulaire.reset();
+
         } catch (erreur) {
-            console.error("Erreur formulaire :", erreur);
-            statut.textContent =
-                "Impossible d'envoyer le message. Vérifiez votre connexion.";
+            console.error("Erreur Web3Forms :", erreur);
+
+            afficherStatut(
+                "Votre demande est enregistrée dans notre système, " +
+                "mais l'e-mail n'a pas pu être envoyé. " +
+                erreur.message
+            );
+
         } finally {
             if (bouton) bouton.disabled = false;
         }
     });
 }
+
+
 
 function creerLienWhatsApp(numero, message) {
     const numeroNettoye = String(numero).replace(/\D/g, "");
