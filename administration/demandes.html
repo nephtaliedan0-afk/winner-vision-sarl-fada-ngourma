@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Demandes clients | Winner Vision SARL</title>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/demandes.css">
+</head>
+
+<body>
+
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-logo">WV</div>
+        <div>
+          <strong>WINNER VISION</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-heading">MENU PRINCIPAL</p>
+
+        <a href="dashboard.html" class="nav-link">
+          <span>▦</span> Tableau de bord
+        </a>
+
+        <a href="produits.html" class="nav-link">
+          <span>▣</span> Produits
+        </a>
+
+        <a href="demandes.html" class="nav-link active">
+          <span>✉</span> Demandes clients
+        </a>
+
+        <a href="dashboard.html#coordonnees" class="nav-link">
+          <span>⌖</span> Coordonnées
+        </a>
+
+        <a href="dashboard.html#profil" class="nav-link">
+          <span>♙</span> Profil du fondateur
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        Espace administrateur
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">RELATION CLIENT</p>
+          <h1>Demandes clients</h1>
+        </div>
+
+        <button id="logout-button" class="logout-button" type="button">
+          Déconnexion
+        </button>
+      </header>
+
+      <section class="section">
+
+        <div class="section-title">
+          <div>
+            <h2>Messages reçus</h2>
+            <p>Consultez et suivez les demandes envoyées depuis votre site.</p>
+          </div>
+
+          <button id="refresh-button" class="refresh-button" type="button">
+            Actualiser
+          </button>
+        </div>
+
+        <div class="request-summary">
+
+          <article class="request-stat">
+            <span>Total des demandes</span>
+            <strong id="total-requests">—</strong>
+          </article>
+
+          <article class="request-stat">
+            <span>Nouvelles</span>
+            <strong id="new-requests">—</strong>
+          </article>
+
+          <article class="request-stat">
+            <span>En cours</span>
+            <strong id="progress-requests">—</strong>
+          </article>
+
+          <article class="request-stat">
+            <span>Traitées</span>
+            <strong id="done-requests">—</strong>
+          </article>
+
+        </div>
+
+        <div class="request-toolbar">
+
+          <div class="filter-group">
+            <label for="status-filter">Filtrer par statut</label>
+
+            <select id="status-filter">
+              <option value="toutes">Toutes les demandes</option>
+              <option value="nouvelle">Nouvelles</option>
+              <option value="en_cours">En cours</option>
+              <option value="traitee">Traitées</option>
+            </select>
+          </div>
+
+          <div class="filter-group search-group">
+            <label for="search-requests">Rechercher</label>
+
+            <input
+              type="search"
+              id="search-requests"
+              placeholder="Nom, e-mail ou objet..."
+            >
+          </div>
+
+        </div>
+
+        <p id="requests-message" role="status"></p>
+
+        <div id="requests-list" class="requests-list">
+
+          <p class="empty-message">
+            Chargement des demandes...
+          </p>
+
+        </div>
+
+      </section>
+
+      <footer class="page-footer">
+        Winner Vision SARL · Gestion des demandes clients
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/demandes.js"></script>
+
+</body>
+</html>

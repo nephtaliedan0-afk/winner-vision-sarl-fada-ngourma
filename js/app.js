@@ -378,9 +378,10 @@ function initialiserFormulaire() {
         const demande = {
             name: (donnees.get("name") || "").trim(),
             email: (donnees.get("email") || "").trim(),
+            phone: (donnees.get("phone") || "").trim(),
             subject: (donnees.get("subject") || "").trim(),
             message: (donnees.get("message") || "").trim()
-        };
+};
 
         if (bouton) bouton.disabled = true;
 

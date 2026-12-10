@@ -458,3 +458,27 @@ body.admin-authorized .admin-layout {
     display: block;
   }
 }
+
+
+/* LIENS ET STATUTS DES RUBRIQUES */
+
+.management-action {
+  display: inline-block;
+  color: #9B6A12;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.management-action:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.management-status {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+}
