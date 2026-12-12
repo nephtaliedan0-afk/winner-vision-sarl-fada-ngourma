@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil du fondateur - Winner Vision SARL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/gestion.css">
+
+    <script type="module" src="js/profil.js"></script>
+</head>
+<body>
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">WV</div>
+            <div>
+                <h2>WINNER VISION</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="produits.html">Produits</a>
+            <a href="demandes.html">Demandes clients</a>
+            <a href="coordonnees.html">Coordonnées</a>
+            <a href="profil.html" class="active">Profil du fondateur</a>
+        </nav>
+
+        <button id="logout-button" class="logout-button">
+            Déconnexion
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Profil du fondateur</h1>
+                <p>Gérez la présentation du fondateur sur le site public.</p>
+            </div>
+        </header>
+
+        <section class="admin-form-card">
+            <h2>Informations personnelles et présentation</h2>
+
+            <form id="founder-form">
+
+                <div class="admin-form-group">
+                    <label for="founder-name">Nom du fondateur</label>
+                    <input
+                        type="text"
+                        id="founder-name"
+                        placeholder="Nom complet"
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="founder-bio">Biographie et présentation</label>
+                    <textarea
+                        id="founder-bio"
+                        rows="7"
+                        placeholder="Présentez le parcours et l'expertise du fondateur..."
+                    ></textarea>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="founder-photo">Photo du fondateur</label>
+                    <input
+                        type="file"
+                        id="founder-photo"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+                    <small>Formats JPG, PNG ou WEBP. Maximum 5 Mo.</small>
+                    <img
+                        id="founder-photo-preview"
+                        class="founder-preview"
+                        alt="Aperçu de la photo"
+                        hidden
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="founder-cv">CV du fondateur (PDF)</label>
+                    <input
+                        type="file"
+                        id="founder-cv"
+                        accept="application/pdf"
+                    >
+                    <small>Format PDF uniquement. Maximum 10 Mo.</small>
+                    <p id="founder-cv-current"></p>
+                </div>
+
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="founder-active">
+                    Afficher le profil du fondateur sur le site public
+                </label>
+
+                <p id="founder-status" class="admin-form-status"></p>
+
+                <button
+                    type="submit"
+                    id="save-founder"
+                    class="admin-save-button"
+                >
+                    Enregistrer le profil
+                </button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

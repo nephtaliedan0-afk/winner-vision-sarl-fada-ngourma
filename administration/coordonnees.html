@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordonnées - Winner Vision SARL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/gestion.css">
+
+    <script type="module" src="js/coordonnees.js"></script>
+</head>
+<body>
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">WV</div>
+            <div>
+                <h2>WINNER VISION</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="produits.html">Produits</a>
+            <a href="demandes.html">Demandes clients</a>
+            <a href="coordonnees.html" class="active">Coordonnées</a>
+            <a href="profil.html">Profil du fondateur</a>
+        </nav>
+
+        <button id="logout-button" class="logout-button">
+            Déconnexion
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Coordonnées de l'entreprise</h1>
+                <p>Modifiez les informations de contact affichées sur le site.</p>
+            </div>
+        </header>
+
+        <section class="admin-form-card">
+            <h2>Informations de contact</h2>
+
+            <form id="coordinates-form">
+                <div class="admin-form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input
+                        type="tel"
+                        id="telephone"
+                        required
+                        placeholder="Ex. : 22665453164"
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="whatsapp">Numéro WhatsApp</label>
+                    <input
+                        type="tel"
+                        id="whatsapp"
+                        required
+                        placeholder="Ex. : 22670054520"
+                    >
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="adresse">Adresse</label>
+                    <textarea
+                        id="adresse"
+                        rows="3"
+                        required
+                        placeholder="Adresse de l'entreprise"
+                    ></textarea>
+                </div>
+
+                <p id="coordinates-status" class="admin-form-status"></p>
+
+                <button type="submit" class="admin-save-button" id="save-coordinates">
+                    Enregistrer les coordonnées
+                </button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

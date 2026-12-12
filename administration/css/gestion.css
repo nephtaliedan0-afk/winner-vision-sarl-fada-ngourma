@@ -1,0 +1,95 @@
+
+.admin-form-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+    max-width: 850px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.admin-form-card h2 {
+    margin-bottom: 25px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.admin-form-group label {
+    font-weight: 600;
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.admin-form-group small {
+    color: #6b7280;
+}
+
+.admin-save-button {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-save-button:hover {
+    background: #1e40af;
+}
+
+.admin-save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-form-status {
+    margin: 15px 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.founder-preview {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+}
+
+@media (max-width: 600px) {
+    .admin-form-card {
+        padding: 18px;
+    }
+
+    .admin-save-button {
+        width: 100%;
+    }
+}

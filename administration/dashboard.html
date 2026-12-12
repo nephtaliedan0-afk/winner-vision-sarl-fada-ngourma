@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Tableau de bord - Winner Vision SARL</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -19,6 +20,7 @@
 
             <div class="sidebar-brand">
                 <div class="brand-logo">WV</div>
+
                 <div>
                     <h2>WINNER VISION</h2>
                     <span>Administration</span>
@@ -26,6 +28,7 @@
             </div>
 
             <nav class="sidebar-nav">
+
                 <a href="dashboard.html" class="active">
                     Tableau de bord
                 </a>
@@ -38,13 +41,14 @@
                     Demandes clients
                 </a>
 
-                <a href="dashboard.html#coordonnees">
+                <a href="coordonnees.html">
                     Coordonnées
                 </a>
 
-                <a href="dashboard.html#profil">
+                <a href="profil.html">
                     Profil du fondateur
                 </a>
+
             </nav>
 
             <button id="logout-button" class="logout-button">
@@ -53,65 +57,96 @@
 
         </aside>
 
+
         <!-- CONTENU PRINCIPAL -->
         <main class="main-content">
 
             <header class="topbar">
+
                 <div>
                     <h1>Tableau de bord</h1>
-                    <p>Bienvenue dans votre espace d'administration.</p>
+
+                    <p>
+                        Bienvenue dans votre espace d'administration.
+                    </p>
                 </div>
+
             </header>
+
 
             <!-- STATISTIQUES -->
             <section class="stats-grid">
 
                 <article class="stat-card">
+
                     <div class="stat-icon">👁️</div>
+
                     <div>
                         <p>Visites du site</p>
                         <h2 id="stat-visites">--</h2>
                     </div>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon">📦</div>
+
                     <div>
                         <p>Produits publiés</p>
                         <h2 id="stat-produits">--</h2>
                     </div>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon">📩</div>
+
                     <div>
                         <p>Demandes clients</p>
                         <h2 id="stat-demandes">--</h2>
                     </div>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon">📊</div>
+
                     <div>
                         <p>Consultations</p>
                         <h2 id="stat-consultations">--</h2>
                     </div>
+
                 </article>
 
             </section>
+
 
             <!-- GESTION DU SITE -->
             <section class="management-section">
 
                 <div class="section-heading">
+
                     <h2>Gestion du site</h2>
-                    <p>Accédez rapidement aux différentes fonctionnalités.</p>
+
+                    <p>
+                        Accédez rapidement aux différentes fonctionnalités.
+                    </p>
+
                 </div>
+
 
                 <div class="management-grid">
 
+
                     <!-- PRODUITS -->
-                    <article class="management-card" id="produits">
+                    <article class="management-card">
+
                         <div class="management-icon">📦</div>
 
                         <h3>Catalogue des produits</h3>
@@ -124,10 +159,13 @@
                         <a href="produits.html" class="management-action">
                             Gérer les produits →
                         </a>
+
                     </article>
 
+
                     <!-- DEMANDES CLIENTS -->
-                    <article class="management-card" id="demandes">
+                    <article class="management-card">
+
                         <div class="management-icon">📩</div>
 
                         <h3>Demandes clients</h3>
@@ -140,39 +178,47 @@
                         <a href="demandes.html" class="management-action">
                             Consulter les demandes →
                         </a>
+
                     </article>
 
+
                     <!-- COORDONNEES -->
-                    <article class="management-card" id="coordonnees">
+                    <article class="management-card">
+
                         <div class="management-icon">📍</div>
 
                         <h3>Coordonnées</h3>
 
                         <p>
-                            Gérer le téléphone, WhatsApp et l'adresse
+                            Modifier le téléphone, WhatsApp et l'adresse
                             de Winner Vision SARL.
                         </p>
 
-                        <span class="management-status">
-                            Module à développer
-                        </span>
+                        <a href="coordonnees.html" class="management-action">
+                            Modifier les coordonnées →
+                        </a>
+
                     </article>
 
+
                     <!-- PROFIL FONDATEUR -->
-                    <article class="management-card" id="profil">
+                    <article class="management-card">
+
                         <div class="management-icon">👤</div>
 
                         <h3>Profil du fondateur</h3>
 
                         <p>
-                            Modifier les informations et la présentation
+                            Modifier la biographie, la photo et le CV
                             du fondateur de l'entreprise.
                         </p>
 
-                        <span class="management-status">
-                            Module à développer
-                        </span>
+                        <a href="profil.html" class="management-action">
+                            Modifier le profil →
+                        </a>
+
                     </article>
+
 
                 </div>
 
@@ -182,6 +228,8 @@
 
     </div>
 
+
+    <!-- PROTECTION ET DECONNEXION -->
     <script type="module" src="js/dashboard.js"></script>
 
 </body>

@@ -36,7 +36,7 @@ async function chargerProduit() {
 
         const url =
             `${supabaseUrl}/rest/v1/products` +
-            "?select=id,name,category,description,price,price_label,image_url,active" +
+            "?select=id,name,category,description,price,price_label,image_url,active,stock_quantity,show_availability" +
             `&id=eq.${encodeURIComponent(idProduit)}` +
             "&active=eq.true";
 
@@ -61,7 +61,6 @@ async function chargerProduit() {
 
         const donnees = produits[0];
 
-        // Adaptation des champs Supabase au format de la fiche produit
         const produit = {
             id: donnees.id,
             nom: donnees.name,
@@ -73,7 +72,8 @@ async function chargerProduit() {
                 donnees.price_label === "Sur devis",
             images: donnees.image_url ? [donnees.image_url] : [],
             actif: donnees.active,
-            disponibilite: "Disponible sur demande",
+            stockQuantity: Number(donnees.stock_quantity || 0),
+            showAvailability: donnees.show_availability === true,
             caracteristiques: []
         };
 
@@ -95,13 +95,11 @@ function afficherProduit(produit) {
     const categorie = document.getElementById("productDetailCategory");
     const description = document.getElementById("productDetailDescription");
     const prix = document.getElementById("productDetailPrice");
-    const disponibilite = document.getElementById("productDetailAvailability");
     const filAriane = document.getElementById("productBreadcrumbName");
 
     nom.textContent = produit.nom || "Produit";
     categorie.textContent = produit.categorie || "";
     description.textContent = produit.description || "Informations à venir.";
-    disponibilite.textContent = produit.disponibilite || "À confirmer";
     filAriane.textContent = produit.nom || "Produit";
 
     if (produit.surDevis || produit.prix === null || produit.prix === undefined) {
@@ -111,10 +109,46 @@ function afficherProduit(produit) {
             `${Number(produit.prix).toLocaleString("fr-FR")} FCFA`;
     }
 
+    afficherDisponibilite(produit);
     afficherImages(produit.images || []);
     afficherCaracteristiques(produit.caracteristiques || []);
     preparerCommandes(produit);
     afficherAnnee();
+}
+
+function afficherDisponibilite(produit) {
+    const conteneur = document.getElementById("productAvailabilityContainer");
+    const disponibilite = document.getElementById("productDetailAvailability");
+
+    if (!conteneur || !disponibilite) return;
+
+    if (!produit.showAvailability) {
+        conteneur.hidden = true;
+        return;
+    }
+
+    const stock = produit.stockQuantity;
+
+    disponibilite.className = "";
+
+    if (stock <= 0) {
+        disponibilite.textContent =
+            "Disponibilité à confirmer : contactez-nous.";
+
+        disponibilite.classList.add("availability-contact");
+
+    } else if (stock <= 3) {
+        disponibilite.textContent = "Stock limité";
+
+        disponibilite.classList.add("availability-limited");
+
+    } else {
+        disponibilite.textContent = "Disponible";
+
+        disponibilite.classList.add("availability-available");
+    }
+
+    conteneur.hidden = false;
 }
 
 function afficherImages(images) {

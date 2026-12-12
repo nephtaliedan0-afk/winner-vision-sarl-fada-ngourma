@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -33,7 +33,7 @@
           <span>▣</span> Produits
         </a>
 
-        <a href="dashboard.html#demandes" class="nav-link">
+        <a href="demandes.html" class="nav-link">
           <span>✉</span> Demandes clients
         </a>
 
@@ -68,7 +68,7 @@
         <div class="section-title">
           <div>
             <h2>Ajouter ou modifier un produit</h2>
-            <p>Les produits enregistrés seront conservés dans Supabase.</p>
+            <p>Gérez les produits, les catégories et le stock local de votre boutique.</p>
           </div>
         </div>
 
@@ -85,14 +85,16 @@
 
             <div class="form-group">
               <label for="category">Catégorie *</label>
-              <select id="category" required>
-                <option value="">Choisir une catégorie</option>
-                <option>Ordinateurs portables</option>
-                <option>Ordinateurs de bureau</option>
-                <option>Imprimantes</option>
-                <option>Accessoires</option>
-                <option>Équipements réseau</option>
-              </select>
+              <input
+                id="category"
+                type="text"
+                list="category-suggestions"
+                placeholder="Ex. : Imprimantes, Souris, Claviers..."
+                autocomplete="off"
+                required
+              >
+              <datalist id="category-suggestions"></datalist>
+              <small>Vous pouvez choisir une catégorie existante ou en saisir une nouvelle.</small>
             </div>
 
             <div class="form-group">
@@ -106,6 +108,27 @@
                 <option value="Prix fixe">Prix fixe</option>
                 <option value="Sur devis">Sur devis</option>
               </select>
+            </div>
+
+            <div class="form-group">
+              <label for="stock-quantity">Quantité disponible en boutique</label>
+              <input
+                id="stock-quantity"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required
+              >
+              <small>Indiquez uniquement les unités réellement disponibles dans votre boutique.</small>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input id="show-availability" type="checkbox" checked>
+                Afficher la disponibilité sur le site
+              </label>
+              <small>Si cette option est décochée, le stock ne sera pas affiché au public.</small>
             </div>
 
             <div class="form-group full-width image-upload-group">
@@ -135,7 +158,7 @@
               </div>
 
               <small>
-                Formats acceptés : JPG, JPEG, PNG et WEBP.
+                Formats acceptés : JPG, JPEG, PNG et WEBP. Taille maximale : 5 Mo.
               </small>
             </div>
 
@@ -171,7 +194,7 @@
         <div class="section-title">
           <div>
             <h2>Catalogue enregistré</h2>
-            <p>Produits présents dans la base de données</p>
+            <p>Produits, catégories et quantités disponibles dans la base de données.</p>
           </div>
         </div>
 
@@ -182,13 +205,14 @@
                 <th>Produit</th>
                 <th>Catégorie</th>
                 <th>Prix</th>
-                <th>État</th>
+                <th>Stock local</th>
+                <th>Visibilité</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="products-list">
               <tr>
-                <td colspan="5">Chargement des produits...</td>
+                <td colspan="6">Chargement des produits...</td>
               </tr>
             </tbody>
           </table>
@@ -201,4 +225,3 @@
   <script type="module" src="js/produits.js"></script>
 </body>
 </html>
-```

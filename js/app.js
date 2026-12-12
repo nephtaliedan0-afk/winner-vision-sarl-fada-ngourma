@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     initialiserMenu();
 
     await chargerConfiguration();
-
     await chargerCatalogue();
 
     chargerProfil();
@@ -30,12 +29,44 @@ function initialiserMenu() {
     }
 }
 
+
 async function chargerConfiguration() {
     try {
         const reponse = await fetch("data/config.json");
-        if (!reponse.ok) throw new Error("Configuration inaccessible");
+
+        if (!reponse.ok) {
+            throw new Error("Configuration inaccessible");
+        }
 
         configuration = await reponse.json();
+
+        // Récupérer les coordonnées enregistrées dans Supabase
+        if (
+            configuration.supabaseUrl &&
+            configuration.supabasePublishableKey
+        ) {
+            const url =
+                `${configuration.supabaseUrl}/rest/v1/site_settings` +
+                "?select=telephone,whatsapp,adresse&id=eq.1";
+
+            const reponseSupabase = await fetch(url, {
+                headers: {
+                    apikey: configuration.supabasePublishableKey,
+                    Authorization:
+                        `Bearer ${configuration.supabasePublishableKey}`
+                }
+            });
+
+            if (reponseSupabase.ok) {
+                const resultats = await reponseSupabase.json();
+
+                if (resultats.length > 0) {
+                    configuration.telephone = resultats[0].telephone;
+                    configuration.whatsapp = resultats[0].whatsapp;
+                    configuration.adresse = resultats[0].adresse;
+                }
+            }
+        }
 
         const telephone = document.getElementById("phoneLink");
         const whatsapp = document.getElementById("whatsappLink");
@@ -44,7 +75,8 @@ async function chargerConfiguration() {
 
         if (telephone && configuration.telephone) {
             telephone.textContent = configuration.telephone;
-            telephone.href = `tel:${configuration.telephone.replace(/\s/g, "")}`;
+            telephone.href =
+                `tel:${configuration.telephone.replace(/\s/g, "")}`;
         }
 
         if (whatsapp && configuration.whatsapp) {
@@ -71,6 +103,10 @@ async function chargerConfiguration() {
 }
 
 
+// ==========================================
+// CATALOGUE DES PRODUITS
+// ==========================================
+
 async function chargerCatalogue() {
     const grille = document.getElementById("productsGrid");
     const filtres = document.getElementById("catalogueFilters");
@@ -80,14 +116,14 @@ async function chargerCatalogue() {
     try {
         let produits = [];
 
-        // 1. Essayer de charger les produits depuis Supabase
+        // Chargement depuis Supabase
         if (
             configuration.supabaseUrl &&
             configuration.supabasePublishableKey
         ) {
             const url =
                 `${configuration.supabaseUrl}/rest/v1/products` +
-                "?select=id,name,category,description,price,price_label,image_url,active" +
+                "?select=id,name,category,description,price,price_label,image_url,active,stock_quantity,show_availability" +
                 "&active=eq.true" +
                 "&order=created_at.desc";
 
@@ -107,7 +143,6 @@ async function chargerCatalogue() {
 
             const produitsSupabase = await reponse.json();
 
-            // Adapter les champs Supabase au format utilisé par le site
             produits = produitsSupabase.map(produit => ({
                 id: produit.id,
                 nom: produit.name,
@@ -122,21 +157,24 @@ async function chargerCatalogue() {
                 images: produit.image_url
                     ? [produit.image_url]
                     : [],
-                actif: produit.active === true
+                actif: produit.active === true,
+
+                // Informations sur le stock local
+                stockQuantity: Number(produit.stock_quantity ?? 0),
+                showAvailability: produit.show_availability === true
             }));
 
         } else {
             throw new Error("Configuration Supabase manquante");
         }
 
-        // 2. Afficher les produits récupérés
         afficherFiltres(produits, filtres);
         afficherProduits(produits, grille);
 
     } catch (erreur) {
         console.error("Erreur Supabase catalogue :", erreur);
 
-        // 3. En cas d'échec, utiliser l'ancien catalogue JSON
+        // Catalogue JSON de secours
         try {
             const reponse = await fetch("data/catalogue.json");
 
@@ -150,9 +188,13 @@ async function chargerCatalogue() {
                 ? donneesCatalogue
                 : donneesCatalogue.produits || [];
 
-            const produitsActifs = catalogueJSON.filter(produit =>
-                produit.actif === true
-            );
+            const produitsActifs = catalogueJSON
+                .filter(produit => produit.actif === true)
+                .map(produit => ({
+                    ...produit,
+                    stockQuantity: Number(produit.stock_quantity ?? 0),
+                    showAvailability: produit.show_availability === true
+                }));
 
             afficherFiltres(produitsActifs, filtres);
             afficherProduits(produitsActifs, grille);
@@ -160,32 +202,34 @@ async function chargerCatalogue() {
         } catch (erreurJSON) {
             console.error("Erreur catalogue JSON :", erreurJSON);
 
-            grille.innerHTML =
-                "<p>Impossible de charger les produits pour le moment.</p>";
+            grille.textContent =
+                "Impossible de charger les produits pour le moment.";
         }
     }
 }
 
-
+// Création automatique des filtres de catégories
 function afficherFiltres(produits, conteneur) {
     if (!conteneur) return;
 
     const categories = [
         ...new Set(
-            produits.map(produit => produit.categorie).filter(Boolean)
+            produits
+                .map(produit => produit.categorie)
+                .filter(Boolean)
         )
-    ];
+    ].sort((a, b) => a.localeCompare(b, "fr"));
 
-    conteneur.innerHTML = "";
+    conteneur.replaceChildren();
 
     const boutonTous = document.createElement("button");
     boutonTous.textContent = "Tous les produits";
     boutonTous.className = "filter-btn active";
 
     boutonTous.addEventListener("click", () => {
-        conteneur.querySelectorAll("button").forEach(bouton =>
-            bouton.classList.remove("active")
-        );
+        conteneur.querySelectorAll("button").forEach(bouton => {
+            bouton.classList.remove("active");
+        });
 
         boutonTous.classList.add("active");
         filtrerProduits(produits, "tous");
@@ -200,9 +244,9 @@ function afficherFiltres(produits, conteneur) {
         bouton.className = "filter-btn";
 
         bouton.addEventListener("click", () => {
-            conteneur.querySelectorAll("button").forEach(element =>
-                element.classList.remove("active")
-            );
+            conteneur.querySelectorAll("button").forEach(element => {
+                element.classList.remove("active");
+            });
 
             bouton.classList.add("active");
             filtrerProduits(produits, categorie);
@@ -212,6 +256,7 @@ function afficherFiltres(produits, conteneur) {
     });
 }
 
+// Filtrage des produits
 function filtrerProduits(produits, categorie) {
     const grille = document.getElementById("productsGrid");
 
@@ -224,81 +269,149 @@ function filtrerProduits(produits, categorie) {
     afficherProduits(resultat, grille);
 }
 
+// Affichage des produits regroupés par catégorie
 function afficherProduits(produits, grille) {
     if (!grille) return;
 
-    grille.innerHTML = "";
+    grille.replaceChildren();
 
-    if (produits.length === 0) {
-        grille.innerHTML =
-            "<p>Aucun produit disponible dans cette catégorie.</p>";
+    if (!produits || produits.length === 0) {
+        const message = document.createElement("p");
+        message.textContent =
+            "Aucun produit disponible dans cette catégorie.";
+
+        grille.appendChild(message);
         return;
     }
 
+    // Regrouper automatiquement les produits
+    const groupes = new Map();
+
     produits.forEach(produit => {
-        const carte = document.createElement("article");
-        carte.className = "product-card";
+        const categorie = produit.categorie || "Autres produits";
 
-        const image = document.createElement("img");
-        image.className = "product-image";
-        image.alt = produit.nom || "Produit";
-
-        if (produit.images && produit.images.length > 0) {
-            image.src = produit.images[0];
-        } else {
-            image.style.display = "none";
+        if (!groupes.has(categorie)) {
+            groupes.set(categorie, []);
         }
 
-        const contenu = document.createElement("div");
-        contenu.className = "product-content";
+        groupes.get(categorie).push(produit);
+    });
 
-        const titre = document.createElement("h3");
-        titre.textContent = produit.nom || "Produit";
+    // Trier les catégories par ordre alphabétique
+    const categoriesTriees = [...groupes.keys()]
+        .sort((a, b) => a.localeCompare(b, "fr"));
 
-        const categorie = document.createElement("p");
-        categorie.className = "product-category";
-        categorie.textContent = produit.categorie || "";
+    categoriesTriees.forEach(categorieNom => {
+        // Titre de la catégorie
+        const titreCategorie = document.createElement("h2");
+        titreCategorie.className = "catalogue-category-title";
+        titreCategorie.textContent = categorieNom;
 
-        const description = document.createElement("p");
-        description.textContent = produit.description || "";
+        titreCategorie.style.gridColumn = "1 / -1";
+        grille.appendChild(titreCategorie);
 
-        const prix = document.createElement("p");
-        prix.className = "product-price";
+        const produitsCategorie = groupes.get(categorieNom);
 
-        if (
-            produit.surDevis === true ||
-            produit.prix === null ||
-            produit.prix === undefined
-        ) {
-            prix.textContent = "Prix sur demande";
-        } else {
-            prix.textContent =
-                `${Number(produit.prix).toLocaleString("fr-FR")} FCFA`;
-        }
+        produitsCategorie.forEach(produit => {
+            const carte = document.createElement("article");
+            carte.className = "product-card";
 
-        const actions = document.createElement("div");
-        actions.className = "product-actions";
+            // Image
+            const image = document.createElement("img");
+            image.className = "product-image";
+            image.alt = produit.nom || "Produit";
+            image.loading = "lazy";
 
-        const bouton = document.createElement("a");
-        bouton.className = "btn btn-primary";
-        bouton.textContent = "Voir le produit";
-        bouton.href =
-            `produit.html?id=${encodeURIComponent(produit.id)}`;
+            if (produit.images && produit.images.length > 0) {
+                image.src = produit.images[0];
+            } else {
+                image.style.display = "none";
+            }
 
-        actions.appendChild(bouton);
+            // Contenu
+            const contenu = document.createElement("div");
+            contenu.className = "product-content";
 
-        contenu.appendChild(categorie);
-        contenu.appendChild(titre);
-        contenu.appendChild(description);
-        contenu.appendChild(prix);
-        contenu.appendChild(actions);
+            const categorie = document.createElement("p");
+            categorie.className = "product-category";
+            categorie.textContent = produit.categorie || "";
 
-        carte.appendChild(image);
-        carte.appendChild(contenu);
+            const titre = document.createElement("h3");
+            titre.textContent = produit.nom || "Produit";
 
-        grille.appendChild(carte);
+            const description = document.createElement("p");
+            description.textContent = produit.description || "";
+
+            // Prix
+            const prix = document.createElement("p");
+            prix.className = "product-price";
+
+            if (
+                produit.surDevis === true ||
+                produit.prix === null ||
+                produit.prix === undefined
+            ) {
+                prix.textContent = "Prix sur demande";
+            } else {
+                prix.textContent =
+                    `${Number(produit.prix).toLocaleString("fr-FR")} FCFA`;
+            }
+
+            // Disponibilité du stock local
+            if (produit.showAvailability === true) {
+                const disponibilite = document.createElement("p");
+                disponibilite.className = "product-availability";
+
+                const quantite = Number(produit.stockQuantity ?? 0);
+
+                if (quantite <= 0) {
+                    disponibilite.textContent =
+                        "Disponibilité à confirmer : contactez-nous.";
+
+                    disponibilite.classList.add("availability-contact");
+
+                } else if (quantite <= 3) {
+                    disponibilite.textContent = "Stock limité";
+                    disponibilite.classList.add("availability-limited");
+
+                } else {
+                    disponibilite.textContent = "Disponible";
+                    disponibilite.classList.add("availability-available");
+                }
+
+                contenu.appendChild(disponibilite);
+            }
+
+            // Bouton de consultation
+            const actions = document.createElement("div");
+            actions.className = "product-actions";
+
+            const bouton = document.createElement("a");
+            bouton.className = "btn btn-primary";
+            bouton.textContent = "Voir le produit";
+            bouton.href =
+                `produit.html?id=${encodeURIComponent(produit.id)}`;
+
+            actions.appendChild(bouton);
+
+            contenu.appendChild(categorie);
+            contenu.appendChild(titre);
+            contenu.appendChild(description);
+            contenu.appendChild(prix);
+            contenu.appendChild(actions);
+
+            carte.appendChild(image);
+            carte.appendChild(contenu);
+
+            grille.appendChild(carte);
+        });
     });
 }
+
+// ==========================================
+// PROFIL DU FONDATEUR
+// ==========================================
+
 
 async function chargerProfil() {
     const section = document.getElementById("founderSection");
@@ -306,10 +419,44 @@ async function chargerProfil() {
     if (!section) return;
 
     try {
-        const reponse = await fetch("data/profil.json");
-        if (!reponse.ok) throw new Error("Profil inaccessible");
+        let profil = null;
 
-        const profil = await reponse.json();
+        // Récupérer le profil depuis Supabase
+        if (
+            configuration.supabaseUrl &&
+            configuration.supabasePublishableKey
+        ) {
+            const url =
+                `${configuration.supabaseUrl}/rest/v1/founder_profile` +
+                "?select=actif,nom,biographie,photo,cv&id=eq.1";
+
+            const reponse = await fetch(url, {
+                headers: {
+                    apikey: configuration.supabasePublishableKey,
+                    Authorization:
+                        `Bearer ${configuration.supabasePublishableKey}`
+                }
+            });
+
+            if (reponse.ok) {
+                const resultats = await reponse.json();
+
+                if (resultats.length > 0) {
+                    profil = resultats[0];
+                }
+            }
+        }
+
+        // Fichier JSON de secours si Supabase ne fournit pas le profil
+        if (!profil) {
+            const reponse = await fetch("data/profil.json");
+
+            if (!reponse.ok) {
+                throw new Error("Profil inaccessible");
+            }
+
+            profil = await reponse.json();
+        }
 
         if (!profil.actif) {
             section.style.display = "none";
@@ -323,19 +470,33 @@ async function chargerProfil() {
         const photo = document.getElementById("founderPhoto");
         const cv = document.getElementById("founderCV");
 
-        if (nom) nom.textContent = profil.nom || "";
-        if (bio) bio.textContent = profil.biographie || "";
-
-        if (photo && profil.photo) {
-            photo.src = profil.photo;
-            photo.alt = profil.nom || "Fondateur";
+        if (nom) {
+            nom.textContent = profil.nom || "";
         }
 
-        if (cv && profil.cv) {
-            cv.href = profil.cv;
-            cv.style.display = "";
-        } else if (cv) {
-            cv.style.display = "none";
+        if (bio) {
+            bio.textContent = profil.biographie || "";
+        }
+
+        if (photo) {
+            if (profil.photo) {
+                photo.src = profil.photo;
+                photo.alt = profil.nom || "Fondateur";
+                photo.style.display = "";
+            } else {
+                photo.removeAttribute("src");
+                photo.style.display = "none";
+            }
+        }
+
+        if (cv) {
+            if (profil.cv) {
+                cv.href = profil.cv;
+                cv.style.display = "";
+            } else {
+                cv.removeAttribute("href");
+                cv.style.display = "none";
+            }
         }
 
     } catch (erreur) {
@@ -344,6 +505,9 @@ async function chargerProfil() {
 }
 
 
+// ==========================================
+// FORMULAIRE DE CONTACT
+// ==========================================
 
 function initialiserFormulaire() {
     const formulaire = document.getElementById("contactForm");
@@ -381,14 +545,14 @@ function initialiserFormulaire() {
             phone: (donnees.get("phone") || "").trim(),
             subject: (donnees.get("subject") || "").trim(),
             message: (donnees.get("message") || "").trim()
-};
+        };
 
         if (bouton) bouton.disabled = true;
 
         afficherStatut("Enregistrement et envoi en cours...");
 
         try {
-            // 1. Enregistrer dans Supabase
+            // Enregistrement dans Supabase
             const reponseSupabase = await fetch(
                 `${configuration.supabaseUrl}/rest/v1/contact_requests`,
                 {
@@ -415,11 +579,12 @@ function initialiserFormulaire() {
         } catch (erreur) {
             console.error("Erreur Supabase :", erreur);
             afficherStatut(erreur.message);
+
             if (bouton) bouton.disabled = false;
             return;
         }
 
-        // 2. Envoyer le message par Web3Forms
+        // Envoi par Web3Forms
         try {
             donnees.append("access_key", configuration.web3formsKey);
 
@@ -477,7 +642,9 @@ function initialiserFormulaire() {
     });
 }
 
-
+// ==========================================
+// WHATSAPP ET AUTRES FONCTIONS
+// ==========================================
 
 function creerLienWhatsApp(numero, message) {
     const numeroNettoye = String(numero).replace(/\D/g, "");

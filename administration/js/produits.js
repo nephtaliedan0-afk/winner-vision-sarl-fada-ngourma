@@ -5,14 +5,17 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const BUCKET_NAME = "products-images";
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 Mo
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 const form = document.getElementById("product-form");
 const productIdInput = document.getElementById("product-id");
 const nameInput = document.getElementById("name");
 const categoryInput = document.getElementById("category");
+const categorySuggestions = document.getElementById("category-suggestions");
 const priceInput = document.getElementById("price");
 const priceLabelInput = document.getElementById("price-label");
+const stockQuantityInput = document.getElementById("stock-quantity");
+const showAvailabilityInput = document.getElementById("show-availability");
 const imageInput = document.getElementById("product-image");
 const imagePreview = document.getElementById("image-preview");
 const imageFilename = document.getElementById("image-filename");
@@ -47,6 +50,30 @@ function formatPrice(product) {
   return `${Number(product.price).toLocaleString("fr-FR")} FCFA`;
 }
 
+function getAvailabilityLabel(quantity) {
+  if (quantity <= 0) return "Aucun stock local";
+  if (quantity <= 3) return "Stock limité";
+  return "Disponible";
+}
+
+function updateCategorySuggestions(products) {
+  const categories = [
+    ...new Set(
+      products
+        .map(product => (product.category || "").trim())
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b, "fr"));
+
+  categorySuggestions.replaceChildren();
+
+  for (const category of categories) {
+    const option = document.createElement("option");
+    option.value = category;
+    categorySuggestions.appendChild(option);
+  }
+}
+
 function clearImagePreview() {
   if (previewObjectUrl) {
     URL.revokeObjectURL(previewObjectUrl);
@@ -63,6 +90,8 @@ function resetForm() {
 
   productIdInput.value = "";
   activeInput.checked = true;
+  showAvailabilityInput.checked = true;
+  stockQuantityInput.value = "0";
   priceLabelInput.value = "Prix fixe";
   currentImageUrl = null;
 
@@ -78,6 +107,8 @@ function fillForm(product) {
   categoryInput.value = product.category || "";
   priceInput.value = product.price ?? "";
   priceLabelInput.value = product.price_label || "Sur devis";
+  stockQuantityInput.value = product.stock_quantity ?? 0;
+  showAvailabilityInput.checked = product.show_availability ?? true;
   descriptionInput.value = product.description || "";
   activeInput.checked = Boolean(product.active);
 
@@ -182,7 +213,7 @@ async function loadProducts() {
 
   const loadingRow = document.createElement("tr");
   const loadingCell = document.createElement("td");
-  loadingCell.colSpan = 5;
+  loadingCell.colSpan = 6;
   loadingCell.textContent = "Chargement des produits...";
   loadingRow.appendChild(loadingCell);
   productsList.appendChild(loadingRow);
@@ -197,7 +228,7 @@ async function loadProducts() {
 
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.textContent = "Impossible de charger les produits.";
     row.appendChild(cell);
     productsList.appendChild(row);
@@ -207,12 +238,13 @@ async function loadProducts() {
     return;
   }
 
+  updateCategorySuggestions(data || []);
   productsList.replaceChildren();
 
   if (!data || data.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.textContent = "Aucun produit enregistré pour le moment.";
     row.appendChild(cell);
     productsList.appendChild(row);
@@ -225,6 +257,18 @@ async function loadProducts() {
     row.appendChild(createCell(product.name));
     row.appendChild(createCell(product.category));
     row.appendChild(createCell(formatPrice(product)));
+
+    const stockCell = createCell(
+      `${product.stock_quantity ?? 0} unité(s)`
+    );
+
+    if (product.show_availability) {
+      stockCell.title = getAvailabilityLabel(product.stock_quantity ?? 0);
+    } else {
+      stockCell.title = "Disponibilité non affichée au public";
+    }
+
+    row.appendChild(stockCell);
 
     const statusCell = document.createElement("td");
     const status = document.createElement("span");
@@ -264,9 +308,10 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const name = nameInput.value.trim();
-  const category = categoryInput.value;
+  const category = categoryInput.value.trim();
   const priceLabel = priceLabelInput.value;
   const rawPrice = priceInput.value.trim();
+  const rawStock = stockQuantityInput.value.trim();
   const selectedFile = imageInput.files?.[0] || null;
 
   if (!name || !category) {
@@ -285,6 +330,17 @@ form.addEventListener("submit", async (event) => {
 
   if (price !== null && (!Number.isFinite(price) || price < 0)) {
     showMessage("Le prix doit être un nombre positif.");
+    return;
+  }
+
+  const stockQuantity = Number(rawStock);
+
+  if (
+    rawStock === "" ||
+    !Number.isInteger(stockQuantity) ||
+    stockQuantity < 0
+  ) {
+    showMessage("La quantité en stock doit être un nombre entier positif ou égal à zéro.");
     return;
   }
 
@@ -315,7 +371,6 @@ form.addEventListener("submit", async (event) => {
   try {
     let imageUrl = currentImageUrl;
 
-    // Si une nouvelle photo est choisie, on l'envoie à Supabase
     if (selectedFile) {
       imageUrl = await uploadProductImage(selectedFile);
     }
@@ -325,6 +380,8 @@ form.addEventListener("submit", async (event) => {
       category,
       price,
       price_label: priceLabel,
+      stock_quantity: stockQuantity,
+      show_availability: showAvailabilityInput.checked,
       description: descriptionInput.value.trim(),
       image_url: imageUrl,
       active: activeInput.checked,
